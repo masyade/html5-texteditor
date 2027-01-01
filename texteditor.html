@@ -11,8 +11,21 @@
 <meta name="apple-mobile-web-app-title" content="KAKU">
 <meta name="description" content="書 KAKU — Single-file HTML5 text & Markdown editor. External file save, D&D, regex replace, offline preview guard, bilingual (JA/EN).">
 <title>書 KAKU</title>
+<script>(function(){
+if(location.protocol!=='https:'&&location.hostname!=='localhost')return;
+var CH='書';
+function icon(mask){
+var s='<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">'
++(mask?'<rect width="64" height="64" fill="#FF5A47"/>':'<rect x="4" y="4" width="56" height="56" rx="14" fill="#FF5A47"/><rect x="9" y="9" width="46" height="46" rx="10" fill="none" stroke="#FFF7F4" stroke-opacity=".35" stroke-width="1.5"/>')
++'<text x="32" y="32" dy=".35em" text-anchor="middle" font-family="Noto Serif CJK JP,Noto Serif JP,Hiragino Mincho ProN,Yu Mincho,serif" font-weight="700" font-size="'+(mask?30:33)+'" fill="#FFFFFF">'+CH+'</text></svg>';
+return 'data:image/svg+xml,'+encodeURIComponent(s);
+}
+var url=location.origin+location.pathname,dir=url.slice(0,url.lastIndexOf('/')+1);
+var m={id:url,name:'書 KAKU',short_name:'KAKU',lang:'ja',start_url:url,scope:dir,display:'standalone',background_color:'#0B0D13',theme_color:'#0B0D13',
+icons:[{src:icon(false),sizes:'any',type:'image/svg+xml',purpose:'any'},{src:icon(true),sizes:'any',type:'image/svg+xml',purpose:'maskable'}]};
+var l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m));document.head.appendChild(l);
+})();</script>
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14" fill="%23FF5A47"/><rect x="9" y="9" width="46" height="46" rx="10" fill="none" stroke="%23FFF7F4" stroke-opacity=".35" stroke-width="1.5"/><text x="32" y="36" font-size="33" font-family="Hiragino Mincho ProN,Yu Mincho,Noto Serif JP,serif" font-weight="700" fill="%23FFFFFF" text-anchor="middle" dominant-baseline="central">書</text></svg>'>
-<link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
 <script>try{var _s=JSON.parse(localStorage.getItem('kaku7:set')||'{}');if(_s.theme==='paper')document.documentElement.dataset.theme='paper';}catch(e){}</script>
 <style>
 :root{
@@ -163,6 +176,7 @@ input,select,textarea{font-family:inherit;color:inherit}
   #mm{display:none!important}
 }
 </style>
+<link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
 </head>
 <body>
 <div id="app" class="hl">
@@ -441,8 +455,10 @@ function applyI18n(){
   document.querySelectorAll('[data-i18n]').forEach(function(el){
     el.textContent=t(el.dataset.i18n);
   });
-  $('bLang').textContent=S.lang==='ja'?'JA':'EN';$('q').placeholder=t('filter');
-  $('fq').placeholder=t('findPh');$('frp').placeholder=t('repPh');
+  $('bLang').textContent=S.lang==='ja'?'JA':'EN';
+  $('q').placeholder=t('filter');
+  $('fq').placeholder=t('findPh');
+  $('frp').placeholder=t('repPh');
   var so=$('sort').options;
   so[0].text=t('sortUpdated');so[1].text=t('sortName');so[2].text=t('sortSize');
   var lo=$('lhSel').options;
@@ -713,41 +729,7 @@ function clearAllCache(){
   openModal(
     '<h3>'+t('clearTitle')+'</h3>'
     +'<p style="font-size:13px;color:var(--tx2);margin:10px 0 16px">'+t('clearDesc')+'</p>'
-    +'<div style="display:flex;gap:8px;justify-content:flex-end">'
-    +'<button class="btn" id="xCancel">'+t('cancel')+'</button>'
-    +'<button class="btn dg" id="xOk">'+t('clearOk')+'</button></div>'
-  );
-  $('xCancel').onclick=closeModal;
-  $('xOk').onclick=function(){
-    closeModal();fileHandles={};
-    try{
-      var keys=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(K)===0)keys.push(k);}
-      keys.forEach(function(k){localStorage.removeItem(k);});
-    }catch(e){}
-    idx=[];tabs=[];active=null;openFile(null);toast(t('tCleared'));
-  };
-}
-
-function openAbout(){
-  openModal(
-    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">'
-    +'<svg viewBox="0 0 64 64" width="32" height="32"><rect x="4" y="4" width="56" height="56" rx="14" fill="var(--shu)"/>'
-    +'<text x="32" y="36" font-size="33" font-family="var(--min)" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">書</text></svg>'
-    +'<div><h3 style="margin:0">書 KAKU</h3><div style="font-size:11.5px;color:var(--tx3)">'+t('tagline')+'</div></div></div>'
-    +'<p style="font-size:13px;color:var(--tx2);line-height:1.7;margin:8px 0">'
-    +(S.lang==='ja'
-      ?'ブラウザ単体で完結するテキスト／Markdownエディタです。外部への通信は一切行わず、編集内容は一時キャッシュと外部ファイル保存のみで扱います。'
-      :'A standalone single-file HTML5 text & Markdown editor. Zero telemetry or hidden network requests. All edits stay in local cache until you explicitly save to disk.')
-    +'</p>'
-    +'<div style="font-size:12.5px;border-top:1px solid var(--line);padding-top:10px;margin-top:10px;line-height:1.9">'
-    +'<div><b>Author:</b> Masaki Hatada (<a href="[https://github.com/masyade](https://github.com/masyade)" target="_blank" rel="noopener noreferrer">github: masyade</a>)</div>'
-    +'<div><b>Repository:</b> <a href="[https://github.com/masyade/html5-texteditor](https://github.com/masyade/html5-texteditor)" target="_blank" rel="noopener noreferrer">masyade/html5-texteditor</a></div>'
-    +'<div><b>License:</b> Apache License 2.0</div>'
-    +'<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ink1);border:1px solid var(--line);font-size:11.5px;color:var(--tx3);line-height:1.6">'
-    +(S.lang==='ja'
-      ?'本アプリはAI（LLM）を活用して作成された個人プロジェクトです。現状のまま（AS IS）無保証で提供され、動作・正確性・データ損失等について作者は一切の責任を負いません。'
-      :'Built with the assistance of AI (LLMs). Provided "AS IS" without warranty of any kind. The author assumes no liability for any data loss, errors, or damages.')
-    +'</div>'
+    +'<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ink1);border:1px solid var(--line);font-size:11.5px;color:var(--tx3);line-height:1.6">'+(S.lang==='ja'?'本アプリはAI（LLM）を活用して作成された個人プロジェクトです。現状のまま（AS IS）無保証で提供され、動作・正確性・データ損失等について作者は一切の責任を負いません。':'Built with the assistance of AI (LLMs). Provided "AS IS" without warranty of any kind. The author assumes no liability for any data loss, errors, or damages.')+'</div>'
     +'</div>'
     +'<div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn p" id="aOk">'+t('ok')+'</button></div>'
   );
@@ -1093,33 +1075,6 @@ if(!idx.length){
     :'# KAKU (書)\n\nA standalone single-file HTML5 text & Markdown editor.\n\n- [x] Auto-detected JA / EN UI with toggle\n- [x] Offline / Online preview guard (Offline by default)\n- [x] Local file saving & drag-and-drop\n- [x] Regex find/replace & minimap';
   createFile('readme.md',initMd,false,null,'utf-8');
 }else{openFile(meta(sess.active)?sess.active:idx[0].id);}
-})();
-</script>
-<script>
-(function(){
-  if(!('serviceWorker' in navigator)||location.protocol==='file:')return;
-  var manifest={
-    name:'書 KAKU',
-    short_name:'KAKU',
-    start_url:location.href,
-    scope:'./',
-    display:'standalone',
-    background_color:'#0B0D13',
-    theme_color:'#FF5A47',
-    icons:[{
-      src:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14" fill="#FF5A47"/><text x="32" y="36" font-size="33" font-family="serif" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">書</text></svg>'),
-      sizes:'any',
-      type:'image/svg+xml'
-    }]
-  };
-  var mUrl=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'}));
-  var link=document.createElement('link');
-  link.rel='manifest';link.href=mUrl;
-  document.head.appendChild(link);
-
-  var swCode="self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));});";
-  var swUrl=URL.createObjectURL(new Blob([swCode],{type:'application/javascript'}));
-  navigator.serviceWorker.register(swUrl,{scope:'./'}).catch(function(){});
 })();
 </script>
 </body>
