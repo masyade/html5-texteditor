@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://masyade.github.io/html5-texteditor/sitemap.xml
