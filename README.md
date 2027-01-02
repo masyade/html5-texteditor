@@ -8,7 +8,7 @@
 A standalone, single-file HTML5 text and Markdown editor that runs completely in your browser with zero external runtime dependencies.
 
 - **Launch Editor:** [**Open 書々 KakiKaki (`texteditor.html`)**](https://masyade.github.io/html5-texteditor/texteditor.html)
-- **Repository:** https://github.com/masyade/html5-texteditor
+- **Repository:** [masyade/html5-texteditor](https://github.com/masyade/html5-texteditor)
 
 ## Features
 
@@ -50,7 +50,7 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 ブラウザ単体で動作する、外部依存ゼロの単一ファイル HTML5 テキスト／Markdown エディタ **「書々 KakiKaki」** です。
 
 - **エディタを開く:** [**書々 KakiKaki を起動 (`texteditor.html`)**](https://masyade.github.io/html5-texteditor/texteditor.html)
-- **リポジトリ:** https://github.com/masyade/html5-texteditor
+- **リポジトリ:** [masyade/html5-texteditor](https://github.com/masyade/html5-texteditor)
 
 ### 主な特徴
 
