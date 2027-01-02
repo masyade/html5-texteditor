@@ -1,13 +1,13 @@
-# 書 KAKU — HTML5 Text & Markdown Editor
+# 書々 KakiKaki — HTML5 Text & Markdown Editor
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![GitHub Pages](https://img.shields.io/badge/Demo-Open%20Editor-brightgreen)](./texteditor.html)
+[![GitHub Pages](https://img.shields.io/badge/Demo-Open%20Editor-brightgreen)](https://masyade.github.io/html5-texteditor/texteditor.html)
 
 **English** | [日本語](#日本語)
 
 A standalone, single-file HTML5 text and Markdown editor that runs completely in your browser with zero external runtime dependencies.
 
-- **Launch Editor:** [**Open 書 KAKU (`texteditor.html`)**](./texteditor.html)
+- **Launch Editor:** [**Open 書々 KakiKaki (`texteditor.html`)**](https://masyade.github.io/html5-texteditor/texteditor.html)
 - **Repository:** https://github.com/masyade/html5-texteditor
 
 ## Features
@@ -17,6 +17,8 @@ A standalone, single-file HTML5 text and Markdown editor that runs completely in
 - **Bilingual UI (JA / EN):** Automatically detects your browser language, with a manual toggle button in the top bar.
 - **File Handling:** Open/save local files via File System Access API (with download fallback), drag & drop, multi-tab editing, and auto-detect UTF-8 / Shift-JIS.
 - **Editing Essentials:** Syntax highlighting (Markdown, JSON, JS, Python, etc.), regex find & replace, minimap, line numbers, word wrap, undo/redo, and dark (`Ink`) / light (`Paper`) themes.
+
+> **Note:** Use one window at a time. A second window does not cache its edits (in browsers with Web Locks); without that support, windows can overwrite each other.
 
 ## Keyboard Shortcuts
 
@@ -45,9 +47,9 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 
 ## 日本語
 
-ブラウザ単体で動作する、外部依存ゼロの単一ファイル HTML5 テキスト／Markdown エディタ **「書 KAKU」** です。
+ブラウザ単体で動作する、外部依存ゼロの単一ファイル HTML5 テキスト／Markdown エディタ **「書々 KakiKaki」** です。
 
-- **エディタを開く:** [**書 KAKU を起動 (`texteditor.html`)**](./texteditor.html)
+- **エディタを開く:** [**書々 KakiKaki を起動 (`texteditor.html`)**](https://masyade.github.io/html5-texteditor/texteditor.html)
 - **リポジトリ:** https://github.com/masyade/html5-texteditor
 
 ### 主な特徴
@@ -57,6 +59,8 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 - **日本語 / English 両対応:** ブラウザの言語設定から自動判定し、右上のボタンでいつでも切り替え可能です。
 - **ローカルファイル操作:** File System Access API による上書き保存（非対応ブラウザはダウンロード）、ドラッグ＆ドロップ読込、複数タブ、UTF-8 / Shift-JIS 自動判定に対応しています。
 - **編集機能:** シンタックスハイライト、正規表現検索＆置換、ミニマップ、行番号、折り返し、Undo / Redo、ダーク（墨）/ ライト（紙）テーマ切替を備えています。
+
+> **注意:** ウィンドウは1つで使ってください。2つ目のウィンドウの編集はキャッシュされません（Web Locks 非対応のブラウザでは、互いに上書きする可能性があります）。
 
 ### 免責事項・AI生成に関する表記
 
